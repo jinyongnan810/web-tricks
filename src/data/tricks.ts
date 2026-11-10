@@ -6,6 +6,7 @@ import appleMusicLyricsThumb from "../assets/thumbnails/appleMusicLyrics.png";
 import compositionSearchThumb from "../assets/thumbnails/compositionSearch.png";
 import containerQueriesThumb from "../assets/thumbnails/containerQueries.png";
 import glassmorphismThumb from "../assets/thumbnails/glassmorphism.png";
+import htmlInCanvasClothThumb from "../assets/thumbnails/htmlInCanvasCloth.png";
 import intersectionObserverThumb from "../assets/thumbnails/intersectionObserver.png";
 import miroLikeCanvasThumb from "../assets/thumbnails/miroLikeCanvas.png";
 import optimisticUIThumb from "../assets/thumbnails/optimisticUIUpdates.png";
@@ -37,6 +38,46 @@ export interface Trick {
 }
 
 const trickList: Trick[] = [
+  {
+    id: "html-in-canvas-cloth",
+    title: "HTML in Canvas: Interactive Cloth Touch",
+    description:
+      "Explore Chrome's experimental HTML-in-Canvas standard (<canvas content='drawable'>). Render live, accessible DOM form elements as real-time 3D textures with physics-based cloth ripple and touch deformation.",
+    category: "React",
+    technologies: [
+      "HTML-in-Canvas",
+      "WebGL",
+      "Verlet Physics",
+      "Chrome Canvas API",
+      "React 19",
+      "Tailwind CSS",
+    ],
+    thumbnail: htmlInCanvasClothThumb,
+    githubUrl:
+      "https://github.com/jinyongnan810/web-tricks/tree/main/src/tricks/HtmlInCanvasCloth.tsx",
+    fullscreenMode: "fill",
+    keyPoint: {
+      explanation:
+        "WICG HTML-in-Canvas (<canvas content='drawable'>) opts DOM subtrees into browser layout. WebGL then streams the rendered DOM element directly into GPU texture memory via gl.texElementSubImage2D(), maintaining native accessibility, keyboard focus, and 60 FPS shader deformation.",
+      code: `// 1. Opt canvas descendants into browser layout
+<canvas content="drawable" ref={canvasRef}>
+  <div drawable ref={domRef} id="cloth-dom-source">
+    <form onSubmit={handleSubmit}>
+      <input type="text" value={name} />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</canvas>
+
+// 2. Query element layout dimensions & allocate VRAM
+const { width, height } = canvas.getElementImageDefaultSize(domRef.current);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+
+// 3. Stream live DOM directly into WebGL texture
+gl.texElementSubImage2D(gl.TEXTURE_2D, 0, 0, 0, domRef.current);`,
+    },
+    component: () => import("../tricks/HtmlInCanvasCloth"),
+  },
   {
     id: "miro-like-canvas",
     title: "Miro-like Sticky Note Canvas",
