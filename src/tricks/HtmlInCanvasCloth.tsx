@@ -200,7 +200,11 @@ const fsSource = `
   }
 `;
 
-function createShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
+function createShader(
+  gl: WebGLRenderingContext,
+  type: number,
+  src: string,
+): WebGLShader | null {
   const s = gl.createShader(type);
   if (!s) return null;
   gl.shaderSource(s, src);
@@ -213,7 +217,11 @@ function createShader(gl: WebGLRenderingContext, type: number, src: string): Web
   return s;
 }
 
-function createProgram(gl: WebGLRenderingContext, vsSrc: string, fsSrc: string): WebGLProgram | null {
+function createProgram(
+  gl: WebGLRenderingContext,
+  vsSrc: string,
+  fsSrc: string,
+): WebGLProgram | null {
   const vs = createShader(gl, gl.VERTEX_SHADER, vsSrc);
   const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSrc);
   if (!vs || !fs) return null;
@@ -276,53 +284,117 @@ function ClothCard({
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "linear-gradient(155deg, #18182e 0%, #0c1222 50%, #070913 100%)",
+        background:
+          "linear-gradient(155deg, #18182e 0%, #0c1222 50%, #070913 100%)",
         color: "#f8fafc",
         borderRadius: "28px",
         border: "4px solid rgba(129, 140, 248, 0.65)",
         boxShadow: isInteractive
           ? "0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 50px rgba(99, 102, 241, 0.25)"
           : undefined,
-        fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontFamily:
+          "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         flexShrink: 0,
       }}
       {...(!isInteractive ? ({ drawable: "" } as Record<string, string>) : {})}
     >
       <div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "16px" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            marginBottom: "16px",
+          }}
+        >
           <div>
-            <h1 style={{ color: "#818cf8", fontSize: "38px", fontWeight: 800, margin: "0 0 6px 0", letterSpacing: "1px" }}>
+            <h1
+              style={{
+                color: "#818cf8",
+                fontSize: "38px",
+                fontWeight: 800,
+                margin: "0 0 6px 0",
+                letterSpacing: "1px",
+              }}
+            >
               HTML IN CANVAS
             </h1>
             <p style={{ color: "#cbd5e1", fontSize: "19px", margin: 0 }}>
               Live Accessible Form on Interactive 3D Fabric
             </p>
           </div>
-          <div style={{ padding: "8px 18px", borderRadius: "20px", background: "rgba(16, 185, 129, 0.2)", border: "1.5px solid #34d399", color: "#34d399", fontSize: "16px", fontWeight: "bold" }}>
+          <div
+            style={{
+              padding: "8px 18px",
+              borderRadius: "20px",
+              background: "rgba(16, 185, 129, 0.2)",
+              border: "1.5px solid #34d399",
+              color: "#34d399",
+              fontSize: "16px",
+              fontWeight: "bold",
+            }}
+          >
             ● DOM Inside &lt;canvas&gt;
           </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div style={{ display: "inline-block", padding: "6px 14px", borderRadius: "8px", background: "rgba(99, 102, 241, 0.25)", border: "1.5px solid #6366f1", color: "#a5b4fc", fontSize: "15px", fontFamily: "monospace" }}>
+          <div
+            style={{
+              display: "inline-block",
+              padding: "6px 14px",
+              borderRadius: "8px",
+              background: "rgba(99, 102, 241, 0.25)",
+              border: "1.5px solid #6366f1",
+              color: "#a5b4fc",
+              fontSize: "15px",
+              fontFamily: "monospace",
+            }}
+          >
             &lt;canvas content=&quot;drawable&quot;&gt;
           </div>
           <span style={{ fontSize: "14px", color: "#94a3b8" }}>
-            💡 Touch, tug &amp; ripple 3D fabric • Switch to Normal Form to edit inputs
+            💡 Touch, tug &amp; ripple 3D fabric • Switch to Normal Form to edit
+            inputs
           </span>
         </div>
       </div>
 
       <form
-        style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "space-between", marginTop: "16px", marginBottom: "4px" }}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          flex: 1,
+          justifyContent: "space-between",
+          marginTop: "16px",
+          marginBottom: "4px",
+        }}
         onSubmit={onSubmit}
       >
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "20px",
+          }}
+        >
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "6px",
+              }}
+            >
               <label
                 htmlFor={isInteractive ? "normal-name" : undefined}
-                style={{ fontSize: "15px", fontWeight: "bold", color: "#94a3b8", letterSpacing: "0.5px" }}
+                style={{
+                  fontSize: "15px",
+                  fontWeight: "bold",
+                  color: "#94a3b8",
+                  letterSpacing: "0.5px",
+                }}
               >
                 USER NAME
               </label>
@@ -334,7 +406,9 @@ function ClothCard({
                 type="text"
                 required
                 value={formFields.name}
-                onChange={(e) => setFormFields?.((prev) => ({ ...prev, name: e.target.value }))}
+                onChange={(e) =>
+                  setFormFields?.((prev) => ({ ...prev, name: e.target.value }))
+                }
                 style={{
                   width: "100%",
                   padding: "14px 18px",
@@ -372,10 +446,22 @@ function ClothCard({
           </div>
 
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "6px",
+              }}
+            >
               <label
                 htmlFor={isInteractive ? "normal-email" : undefined}
-                style={{ fontSize: "15px", fontWeight: "bold", color: "#94a3b8", letterSpacing: "0.5px" }}
+                style={{
+                  fontSize: "15px",
+                  fontWeight: "bold",
+                  color: "#94a3b8",
+                  letterSpacing: "0.5px",
+                }}
               >
                 WORK EMAIL
               </label>
@@ -387,7 +473,12 @@ function ClothCard({
                 type="email"
                 required
                 value={formFields.email}
-                onChange={(e) => setFormFields?.((prev) => ({ ...prev, email: e.target.value }))}
+                onChange={(e) =>
+                  setFormFields?.((prev) => ({
+                    ...prev,
+                    email: e.target.value,
+                  }))
+                }
                 style={{
                   width: "100%",
                   padding: "14px 18px",
@@ -426,8 +517,17 @@ function ClothCard({
         </div>
 
         <div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-            <label style={{ fontSize: "15px", fontWeight: "bold", color: "#94a3b8" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: "6px",
+            }}
+          >
+            <label
+              style={{ fontSize: "15px", fontWeight: "bold", color: "#94a3b8" }}
+            >
               MATERIAL PRESET &amp; TACTILE TENSION
             </label>
             <span style={{ fontSize: "13px", color: "#94a3b8" }}>
@@ -436,7 +536,14 @@ function ClothCard({
           </div>
 
           {/* Material Preset Pills */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "10px", marginBottom: "8px" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(4, 1fr)",
+              gap: "10px",
+              marginBottom: "8px",
+            }}
+          >
             {Object.entries(MATERIAL_PRESETS).map(([key, item]) => {
               const isSelected = formFields.material === key;
               if (isInteractive) {
@@ -444,13 +551,21 @@ function ClothCard({
                   <button
                     key={key}
                     type="button"
-                    onClick={() => setFormFields?.((prev) => ({ ...prev, material: key }))}
+                    onClick={() =>
+                      setFormFields?.((prev) => ({ ...prev, material: key }))
+                    }
                     style={{
                       padding: "6px 10px",
                       borderRadius: "10px",
-                      background: isSelected ? "rgba(99, 102, 241, 0.45)" : "rgba(30, 41, 59, 0.7)",
-                      border: isSelected ? "2px solid #818cf8" : "1.5px solid #475569",
-                      boxShadow: isSelected ? "0 0 12px rgba(129, 140, 248, 0.4)" : "none",
+                      background: isSelected
+                        ? "rgba(99, 102, 241, 0.45)"
+                        : "rgba(30, 41, 59, 0.7)",
+                      border: isSelected
+                        ? "2px solid #818cf8"
+                        : "1.5px solid #475569",
+                      boxShadow: isSelected
+                        ? "0 0 12px rgba(129, 140, 248, 0.4)"
+                        : "none",
                       color: isSelected ? "#ffffff" : "#94a3b8",
                       fontSize: "13px",
                       fontWeight: isSelected ? "bold" : "normal",
@@ -469,9 +584,15 @@ function ClothCard({
                   style={{
                     padding: "6px 10px",
                     borderRadius: "10px",
-                    background: isSelected ? "rgba(99, 102, 241, 0.45)" : "rgba(30, 41, 59, 0.7)",
-                    border: isSelected ? "2px solid #818cf8" : "1.5px solid #475569",
-                    boxShadow: isSelected ? "0 0 12px rgba(129, 140, 248, 0.4)" : "none",
+                    background: isSelected
+                      ? "rgba(99, 102, 241, 0.45)"
+                      : "rgba(30, 41, 59, 0.7)",
+                    border: isSelected
+                      ? "2px solid #818cf8"
+                      : "1.5px solid #475569",
+                    boxShadow: isSelected
+                      ? "0 0 12px rgba(129, 140, 248, 0.4)"
+                      : "none",
                     color: isSelected ? "#ffffff" : "#94a3b8",
                     fontSize: "13px",
                     fontWeight: isSelected ? "bold" : "normal",
@@ -501,7 +622,9 @@ function ClothCard({
                   height: "100%",
                   background: "linear-gradient(90deg, #4f46e5, #38bdf8)",
                   borderRadius: "12px",
-                  transition: isInteractive ? "width 0.08s ease-out" : undefined,
+                  transition: isInteractive
+                    ? "width 0.08s ease-out"
+                    : undefined,
                 }}
               />
             </div>
@@ -511,7 +634,12 @@ function ClothCard({
                 min="20"
                 max="100"
                 value={formFields.tension}
-                onChange={(e) => setFormFields?.((prev) => ({ ...prev, tension: Number(e.target.value) }))}
+                onChange={(e) =>
+                  setFormFields?.((prev) => ({
+                    ...prev,
+                    tension: Number(e.target.value),
+                  }))
+                }
                 style={{
                   position: "absolute",
                   top: 0,
@@ -526,14 +654,31 @@ function ClothCard({
               />
             )}
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: "6px", fontSize: "16px", color: "#38bdf8", fontFamily: "monospace", fontWeight: "bold" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              marginTop: "6px",
+              fontSize: "16px",
+              color: "#38bdf8",
+              fontFamily: "monospace",
+              fontWeight: "bold",
+            }}
+          >
             <span>PRESET: {formFields.material.toUpperCase()}</span>
             <span>TENSION: {formFields.tension}%</span>
           </div>
         </div>
 
         <div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: "6px",
+            }}
+          >
             <label
               htmlFor={isInteractive ? "normal-message" : undefined}
               style={{ fontSize: "15px", fontWeight: "bold", color: "#94a3b8" }}
@@ -547,7 +692,12 @@ function ClothCard({
               name="message"
               rows={3}
               value={formFields.message}
-              onChange={(e) => setFormFields?.((prev) => ({ ...prev, message: e.target.value }))}
+              onChange={(e) =>
+                setFormFields?.((prev) => ({
+                  ...prev,
+                  message: e.target.value,
+                }))
+              }
               style={{
                 width: "100%",
                 padding: "16px 18px",
@@ -583,26 +733,45 @@ function ClothCard({
           )}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "8px" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginTop: "8px",
+          }}
+        >
           <button
             type={isInteractive ? "submit" : "button"}
             style={{
               padding: "16px 36px",
-              background: isSubmittingPulse ? "linear-gradient(90deg, #10b981, #06b6d4)" : "linear-gradient(90deg, #4f46e5, #0284c7)",
+              background: isSubmittingPulse
+                ? "linear-gradient(90deg, #10b981, #06b6d4)"
+                : "linear-gradient(90deg, #4f46e5, #0284c7)",
               border: "none",
               borderRadius: "14px",
               color: "#ffffff",
               fontSize: "20px",
               fontWeight: "bold",
-              boxShadow: isSubmittingPulse ? "0 0 24px rgba(16, 185, 129, 0.7)" : "0 4px 15px rgba(79, 70, 229, 0.4)",
+              boxShadow: isSubmittingPulse
+                ? "0 0 24px rgba(16, 185, 129, 0.7)"
+                : "0 4px 15px rgba(79, 70, 229, 0.4)",
               cursor: isInteractive ? "pointer" : "default",
               display: "flex",
               alignItems: "center",
               gap: "10px",
             }}
-            className={isInteractive ? "hover:brightness-110 active:scale-[0.98] transition-all" : undefined}
+            className={
+              isInteractive
+                ? "hover:brightness-110 active:scale-[0.98] transition-all"
+                : undefined
+            }
           >
-            <span>{isSubmittingPulse ? "✓ SUBMITTED & RIPPLED!" : "SEND TOUCH & RIPPLE"}</span>
+            <span>
+              {isSubmittingPulse
+                ? "✓ SUBMITTED & RIPPLED!"
+                : "SEND TOUCH & RIPPLE"}
+            </span>
           </button>
           <span style={{ color: "#cbd5e1", fontSize: "16px" }}>
             Drag or Touch Cloth to Poke &amp; Ripple
@@ -655,7 +824,8 @@ function ClothHeader({
             </span>
           </div>
           <p className="text-xs text-slate-400">
-            Live accessible DOM form projected onto a real-time Verlet cloth physics simulation
+            Live accessible DOM form projected onto a real-time Verlet cloth
+            physics simulation
           </p>
         </div>
       </div>
@@ -756,7 +926,9 @@ function ClothHeader({
             <Activity className="w-3.5 h-3.5 text-indigo-400" />
           )}
           <span>
-            {nativeSupport.hasDrawElementImage ? "Chrome Native" : "DOM Subtree"}
+            {nativeSupport.hasDrawElementImage
+              ? "Chrome Native"
+              : "DOM Subtree"}
           </span>
         </div>
 
@@ -808,7 +980,10 @@ function ClothSidebar({
 
         <form onSubmit={onSubmit} className="space-y-4">
           <div>
-            <label htmlFor="cloth-name-sidebar" className="block text-xs font-medium text-slate-300 mb-1">
+            <label
+              htmlFor="cloth-name-sidebar"
+              className="block text-xs font-medium text-slate-300 mb-1"
+            >
               Your Name <span className="text-indigo-400">*</span>
             </label>
             <input
@@ -817,13 +992,18 @@ function ClothSidebar({
               type="text"
               required
               value={formFields.name}
-              onChange={(e) => setFormFields((prev) => ({ ...prev, name: e.target.value }))}
+              onChange={(e) =>
+                setFormFields((prev) => ({ ...prev, name: e.target.value }))
+              }
               className="w-full px-3 py-2 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
             />
           </div>
 
           <div>
-            <label htmlFor="cloth-email-sidebar" className="block text-xs font-medium text-slate-300 mb-1">
+            <label
+              htmlFor="cloth-email-sidebar"
+              className="block text-xs font-medium text-slate-300 mb-1"
+            >
               Work Email <span className="text-indigo-400">*</span>
             </label>
             <input
@@ -832,13 +1012,18 @@ function ClothSidebar({
               type="email"
               required
               value={formFields.email}
-              onChange={(e) => setFormFields((prev) => ({ ...prev, email: e.target.value }))}
+              onChange={(e) =>
+                setFormFields((prev) => ({ ...prev, email: e.target.value }))
+              }
               className="w-full px-3 py-2 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
             />
           </div>
 
           <div>
-            <label htmlFor="cloth-material-sidebar" className="block text-xs font-medium text-slate-300 mb-1">
+            <label
+              htmlFor="cloth-material-sidebar"
+              className="block text-xs font-medium text-slate-300 mb-1"
+            >
               Cloth Material Preset
             </label>
             <select
@@ -846,13 +1031,20 @@ function ClothSidebar({
               name="material"
               value={formFields.material}
               onChange={(e) => {
-                setFormFields((prev) => ({ ...prev, material: e.target.value }));
+                setFormFields((prev) => ({
+                  ...prev,
+                  material: e.target.value,
+                }));
                 onTriggerRipple(0, 0, 0.5);
               }}
               className="w-full px-3 py-2 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all cursor-pointer"
             >
               {Object.entries(MATERIAL_PRESETS).map(([key, item]) => (
-                <option key={key} value={key} className="bg-slate-900 text-slate-100">
+                <option
+                  key={key}
+                  value={key}
+                  className="bg-slate-900 text-slate-100"
+                >
                   {item.name}
                 </option>
               ))}
@@ -861,7 +1053,10 @@ function ClothSidebar({
 
           <div>
             <div className="flex justify-between items-center mb-1">
-              <label htmlFor="cloth-tension-sidebar" className="text-xs font-medium text-slate-300">
+              <label
+                htmlFor="cloth-tension-sidebar"
+                className="text-xs font-medium text-slate-300"
+              >
                 Tactile Tension: {formFields.tension}%
               </label>
             </div>
@@ -873,7 +1068,10 @@ function ClothSidebar({
               max="100"
               value={formFields.tension}
               onChange={(e) => {
-                setFormFields((prev) => ({ ...prev, tension: Number(e.target.value) }));
+                setFormFields((prev) => ({
+                  ...prev,
+                  tension: Number(e.target.value),
+                }));
                 onTriggerRipple(0, 0, 0.3);
               }}
               className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
@@ -881,7 +1079,10 @@ function ClothSidebar({
           </div>
 
           <div>
-            <label htmlFor="cloth-message-sidebar" className="block text-xs font-medium text-slate-300 mb-1">
+            <label
+              htmlFor="cloth-message-sidebar"
+              className="block text-xs font-medium text-slate-300 mb-1"
+            >
               Tactile Feedback Note
             </label>
             <textarea
@@ -889,7 +1090,9 @@ function ClothSidebar({
               name="message"
               rows={3}
               value={formFields.message}
-              onChange={(e) => setFormFields((prev) => ({ ...prev, message: e.target.value }))}
+              onChange={(e) =>
+                setFormFields((prev) => ({ ...prev, message: e.target.value }))
+              }
               className="w-full px-3 py-2 bg-slate-800/90 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all resize-none"
             />
           </div>
@@ -1015,7 +1218,10 @@ function ClothSpecModal({ isOpen, onClose }: ClothSpecModalProps) {
               <Info className="w-5 h-5" />
             </div>
             <div>
-              <h2 id="modal-title" className="text-base font-semibold text-white">
+              <h2
+                id="modal-title"
+                className="text-base font-semibold text-white"
+              >
                 Chrome HTML-in-Canvas Architecture
               </h2>
               <p className="text-xs text-slate-400">
@@ -1039,9 +1245,11 @@ function ClothSpecModal({ isOpen, onClose }: ClothSpecModalProps) {
               1. The Core Breakthrough
             </h3>
             <p>
-              Traditionally, canvas rendering is an inaccessible &quot;black box&quot; of raw pixels.
-              Developers were forced to choose between rich 3D GPU effects and accessible HTML forms.
-              With <strong>HTML-in-Canvas</strong>, the browser treats DOM subtrees as live paintable graphics sources.
+              Traditionally, canvas rendering is an inaccessible &quot;black
+              box&quot; of raw pixels. Developers were forced to choose between
+              rich 3D GPU effects and accessible HTML forms. With{" "}
+              <strong>HTML-in-Canvas</strong>, the browser treats DOM subtrees
+              as live paintable graphics sources.
             </p>
           </div>
 
@@ -1051,16 +1259,29 @@ function ClothSpecModal({ isOpen, onClose }: ClothSpecModalProps) {
             </h3>
             <ul className="list-disc list-inside space-y-1 text-slate-300">
               <li>
-                <code className="text-sky-300 bg-slate-950 px-1 py-0.5 rounded">&lt;canvas content=&quot;drawable&quot;&gt;</code>: Opts canvas descendants into regular browser layout and hit-testing instead of hidden fallback text.
+                <code className="text-sky-300 bg-slate-950 px-1 py-0.5 rounded">
+                  &lt;canvas content=&quot;drawable&quot;&gt;
+                </code>
+                : Opts canvas descendants into regular browser layout and
+                hit-testing instead of hidden fallback text.
               </li>
               <li>
-                <code className="text-sky-300 bg-slate-950 px-1 py-0.5 rounded">&lt;div drawable&gt;</code>: Marks a DOM element as an independent paint root.
+                <code className="text-sky-300 bg-slate-950 px-1 py-0.5 rounded">
+                  &lt;div drawable&gt;
+                </code>
+                : Marks a DOM element as an independent paint root.
               </li>
               <li>
-                <code className="text-sky-300 bg-slate-950 px-1 py-0.5 rounded">ctx.drawElementImage(element, x, y)</code>: 2D context method to paint the layout subtree.
+                <code className="text-sky-300 bg-slate-950 px-1 py-0.5 rounded">
+                  ctx.drawElementImage(element, x, y)
+                </code>
+                : 2D context method to paint the layout subtree.
               </li>
               <li>
-                <code className="text-sky-300 bg-slate-950 px-1 py-0.5 rounded">gl.texElementSubImage2D(...)</code>: WebGL texture upload directly from the DOM.
+                <code className="text-sky-300 bg-slate-950 px-1 py-0.5 rounded">
+                  gl.texElementSubImage2D(...)
+                </code>
+                : WebGL texture upload directly from the DOM.
               </li>
             </ul>
           </div>
@@ -1070,13 +1291,16 @@ function ClothSpecModal({ isOpen, onClose }: ClothSpecModalProps) {
               3. Chrome Implementation Status
             </h3>
             <p>
-              Available in Chrome Canary / Chromium builds via Origin Trial and the experimental flag:
+              Available in Chrome Canary / Chromium builds via Origin Trial and
+              the experimental flag:
             </p>
             <div className="p-2 bg-slate-950 rounded-lg font-mono text-emerald-400 select-all border border-slate-800">
               chrome://flags/#canvas-draw-element
             </div>
             <p className="text-slate-400">
-              This demo detects feature availability at runtime and smoothly provides an ultra-fast WebGL fallback texture when running on browsers without the flag enabled.
+              This demo detects feature availability at runtime and smoothly
+              provides an ultra-fast WebGL fallback texture when running on
+              browsers without the flag enabled.
             </p>
           </div>
         </div>
@@ -1117,10 +1341,15 @@ export default function HtmlInCanvasCloth() {
   const [showControlDrawer, setShowControlDrawer] = useState(false);
   const [viewMode, setViewMode] = useState<"fabric" | "debug">("fabric");
   const [showSpecModal, setShowSpecModal] = useState(false);
-  const [submissionFeedback, setSubmissionFeedback] = useState<string | null>(null);
+  const [submissionFeedback, setSubmissionFeedback] = useState<string | null>(
+    null,
+  );
 
   // Measure stage dimensions dynamically so Normal Form and 3D Cloth share 100% pixel matching
-  const [stageDimensions, setStageDimensions] = useState({ width: 1000, height: 600 });
+  const [stageDimensions, setStageDimensions] = useState({
+    width: 1000,
+    height: 600,
+  });
   const cameraDistRef = useRef<number>(3.2);
 
   useEffect(() => {
@@ -1141,7 +1370,10 @@ export default function HtmlInCanvasCloth() {
   }, []);
 
   // Compute exact on-screen bounds and camera distance for seamless size parity between modes
-  const stageWidth = Math.max(320, stageDimensions.width - (showControlDrawer && isClothMode ? 320 : 0));
+  const stageWidth = Math.max(
+    320,
+    stageDimensions.width - (showControlDrawer && isClothMode ? 320 : 0),
+  );
   const stageHeight = Math.max(320, stageDimensions.height);
   const clothMeshAspect = CLOTH_WIDTH / CLOTH_HEIGHT; // 4:3
   const availableMaxW = stageWidth - 48;
@@ -1154,7 +1386,11 @@ export default function HtmlInCanvasCloth() {
     clothDisplayWidth = clothDisplayHeight * clothMeshAspect;
   }
 
-  const cardScale = Math.min(clothDisplayWidth / CARD_BASE_WIDTH, clothDisplayHeight / CARD_BASE_HEIGHT, 1.0);
+  const cardScale = Math.min(
+    clothDisplayWidth / CARD_BASE_WIDTH,
+    clothDisplayHeight / CARD_BASE_HEIGHT,
+    1.0,
+  );
   const focalLength = 1 / Math.tan((22.5 * Math.PI) / 180);
   const targetD = Math.max(
     1.8,
@@ -1195,7 +1431,13 @@ export default function HtmlInCanvasCloth() {
   const constraintsRef = useRef<ClothConstraint[]>([]);
   const ripplesRef = useRef<TouchRipple[]>([]);
   const isInteractingRef = useRef(false);
-  const pointerPosRef = useRef({ x: 0, y: 0, active: false, dragging: false, dragParticleIdx: -1 });
+  const pointerPosRef = useRef({
+    x: 0,
+    y: 0,
+    active: false,
+    dragging: false,
+    dragParticleIdx: -1,
+  });
   const isSkippedDueToContentVisibilityRef = useRef(false);
 
   // WebGL context & pipeline references
@@ -1371,12 +1613,23 @@ export default function HtmlInCanvasCloth() {
 
     if (
       canvas &&
-      typeof (canvas as unknown as { getElementImageDefaultSize?: (el: HTMLElement) => { width: number; height: number } })
-        .getElementImageDefaultSize === "function"
+      typeof (
+        canvas as unknown as {
+          getElementImageDefaultSize?: (el: HTMLElement) => {
+            width: number;
+            height: number;
+          };
+        }
+      ).getElementImageDefaultSize === "function"
     ) {
       try {
         const size = (
-          canvas as unknown as { getElementImageDefaultSize: (el: HTMLElement) => { width: number; height: number } }
+          canvas as unknown as {
+            getElementImageDefaultSize: (el: HTMLElement) => {
+              width: number;
+              height: number;
+            };
+          }
         ).getElementImageDefaultSize(domEl);
         if (size && size.width > 0 && size.height > 0) {
           targetWidth = Math.ceil(size.width);
@@ -1404,7 +1657,13 @@ export default function HtmlInCanvasCloth() {
         );
         (
           gl as unknown as {
-            texElementSubImage2D: (target: number, level: number, x: number, y: number, el: HTMLElement) => void;
+            texElementSubImage2D: (
+              target: number,
+              level: number,
+              x: number,
+              y: number,
+              el: HTMLElement,
+            ) => void;
           }
         ).texElementSubImage2D(gl.TEXTURE_2D, 0, 0, 0, domEl);
         return;
@@ -1440,7 +1699,11 @@ export default function HtmlInCanvasCloth() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const gl = canvas.getContext("webgl", { alpha: false, antialias: true, depth: true });
+    const gl = canvas.getContext("webgl", {
+      alpha: false,
+      antialias: true,
+      depth: true,
+    });
     if (!gl) {
       console.warn("WebGL not supported.");
       return;
@@ -1481,7 +1744,11 @@ export default function HtmlInCanvasCloth() {
     }
     indexCountRef.current = indices.length;
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBufferRef.current);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+    gl.bufferData(
+      gl.ELEMENT_ARRAY_BUFFER,
+      new Uint16Array(indices),
+      gl.STATIC_DRAW,
+    );
 
     // Texture storage
     const tex = gl.createTexture();
@@ -1516,14 +1783,21 @@ export default function HtmlInCanvasCloth() {
     const constraints = constraintsRef.current;
     if (particles.length === 0) return;
 
-    const preset = MATERIAL_PRESETS[formFields.material] || MATERIAL_PRESETS.silk;
+    const preset =
+      MATERIAL_PRESETS[formFields.material] || MATERIAL_PRESETS.silk;
     const userTensionRatio = formFields.tension / 100;
-    const effectiveStiffness = preset.stiffness * (0.6 + userTensionRatio * 0.8);
+    const effectiveStiffness =
+      preset.stiffness * (0.6 + userTensionRatio * 0.8);
     const damping = preset.damping;
     const gravity = preset.gravity;
 
-    const { x: mx, y: my, active: mActive, dragging: mDragging, dragParticleIdx } =
-      pointerPosRef.current;
+    const {
+      x: mx,
+      y: my,
+      active: mActive,
+      dragging: mDragging,
+      dragParticleIdx,
+    } = pointerPosRef.current;
 
     // 1. Verlet Integration
     for (let i = 0; i < particles.length; i++) {
@@ -1575,7 +1849,10 @@ export default function HtmlInCanvasCloth() {
           const waveFront = elapsed * 1.5;
           const diff = Math.abs(rDist - waveFront);
           if (diff < 0.28) {
-            const amp = (1 - elapsed / 1.8) * ripple.strength * Math.cos(diff * Math.PI * 4);
+            const amp =
+              (1 - elapsed / 1.8) *
+              ripple.strength *
+              Math.cos(diff * Math.PI * 4);
             p.z += amp * 0.025;
           }
         }
@@ -1693,7 +1970,10 @@ export default function HtmlInCanvasCloth() {
     if (gl && prog && canvas && particles.length > 0) {
       stepPhysics();
 
-      if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
+      if (
+        canvas.width !== canvas.clientWidth ||
+        canvas.height !== canvas.clientHeight
+      ) {
         canvas.width = canvas.clientWidth;
         canvas.height = canvas.clientHeight;
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -1743,18 +2023,42 @@ export default function HtmlInCanvasCloth() {
       const rangeInv = 1.0 / (near - far);
 
       const projMat = new Float32Array([
-        f / aspect, 0, 0, 0,
-        0, f, 0, 0,
-        0, 0, (near + far) * rangeInv, -1,
-        0, 0, near * far * rangeInv * 2, 0,
+        f / aspect,
+        0,
+        0,
+        0,
+        0,
+        f,
+        0,
+        0,
+        0,
+        0,
+        (near + far) * rangeInv,
+        -1,
+        0,
+        0,
+        near * far * rangeInv * 2,
+        0,
       ]);
 
       const currentD = cameraDistRef.current || 3.2;
       const mvMat = new Float32Array([
-        1, 0, 0, 0,
-        0, 1, 0, 0,
-        0, 0, 1, 0,
-        0, 0, -currentD, 1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        -currentD,
+        1,
       ]);
 
       const uProjLoc = gl.getUniformLocation(prog, "uProjection");
@@ -1763,7 +2067,8 @@ export default function HtmlInCanvasCloth() {
       gl.uniformMatrix4fv(uMvLoc, false, mvMat);
 
       // Material uniforms
-      const preset = MATERIAL_PRESETS[formFields.material] || MATERIAL_PRESETS.silk;
+      const preset =
+        MATERIAL_PRESETS[formFields.material] || MATERIAL_PRESETS.silk;
       const uLightDirLoc = gl.getUniformLocation(prog, "uLightDir");
       const uBaseColorLoc = gl.getUniformLocation(prog, "uBaseColor");
       const uSpecLoc = gl.getUniformLocation(prog, "uSpecularPower");
@@ -1771,7 +2076,12 @@ export default function HtmlInCanvasCloth() {
       const uWeaveLoc = gl.getUniformLocation(prog, "uClothWeave");
 
       gl.uniform3f(uLightDirLoc, 0.35, 0.65, 0.75);
-      gl.uniform3f(uBaseColorLoc, preset.color[0], preset.color[1], preset.color[2]);
+      gl.uniform3f(
+        uBaseColorLoc,
+        preset.color[0],
+        preset.color[1],
+        preset.color[2],
+      );
       gl.uniform1f(uSpecLoc, preset.specular);
       gl.uniform1f(uIntensityLoc, 1.15);
       gl.uniform1f(uWeaveLoc, 1.0);
@@ -1787,7 +2097,12 @@ export default function HtmlInCanvasCloth() {
       if (viewMode === "debug") {
         gl.drawElements(gl.LINES, indexCountRef.current, gl.UNSIGNED_SHORT, 0);
       } else {
-        gl.drawElements(gl.TRIANGLES, indexCountRef.current, gl.UNSIGNED_SHORT, 0);
+        gl.drawElements(
+          gl.TRIANGLES,
+          indexCountRef.current,
+          gl.UNSIGNED_SHORT,
+          0,
+        );
       }
     }
   }, [computeNormals, formFields.material, stepPhysics, viewMode]);
@@ -1857,9 +2172,13 @@ export default function HtmlInCanvasCloth() {
       isSkippedDueToContentVisibilityRef.current = Boolean(skipped);
     };
 
-    container.addEventListener("contentvisibilityautostatechange", handleStateChange);
+    container.addEventListener(
+      "contentvisibilityautostatechange",
+      handleStateChange,
+    );
 
-    const isContentVisibilitySupported = "contentVisibility" in document.documentElement.style;
+    const isContentVisibilitySupported =
+      "contentVisibility" in document.documentElement.style;
     let observer: IntersectionObserver | null = null;
 
     if (!isContentVisibilitySupported) {
@@ -1875,7 +2194,10 @@ export default function HtmlInCanvasCloth() {
     }
 
     return () => {
-      container.removeEventListener("contentvisibilityautostatechange", handleStateChange);
+      container.removeEventListener(
+        "contentvisibilityautostatechange",
+        handleStateChange,
+      );
       if (observer) observer.disconnect();
     };
   }, []);
@@ -1990,7 +2312,10 @@ export default function HtmlInCanvasCloth() {
       />
 
       {/* Main Interactive Stage */}
-      <div ref={stageRef} className="relative flex-1 min-h-[640px] flex items-center justify-center overflow-hidden">
+      <div
+        ref={stageRef}
+        className="relative flex-1 min-h-[640px] flex items-center justify-center overflow-hidden"
+      >
         {/* Layer 1: 3D Cloth Canvas Stage (visible in Cloth Mode) */}
         <div
           className={`absolute inset-0 flex flex-col lg:flex-row overflow-hidden transition-opacity duration-300 ${
@@ -2026,7 +2351,10 @@ export default function HtmlInCanvasCloth() {
               className="w-full h-full min-h-[580px] touch-none z-10"
               role="img"
               aria-label="Interactive 3D cloth physics canvas demonstrating HTML-in-Canvas rendering"
-              {...({ content: "drawable", "layout-subtree": "" } as Record<string, string>)}
+              {...({ content: "drawable", "layout-subtree": "" } as Record<
+                string,
+                string
+              >)}
             >
               {/* Live HTML DOM Subtree inside <canvas content="drawable"> */}
               <ClothCard

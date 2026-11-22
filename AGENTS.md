@@ -14,11 +14,11 @@ Prefer repo-specific changes over generic scaffolding.
 ## Stack
 
 - React 19
-- React Router 7
-- TypeScript 5
+- React Router 8
+- TypeScript 7
 - Vite 8
 - Tailwind CSS 4 via `@tailwindcss/vite`
-- ESLint 9 flat config
+- ESLint 10 flat config
 - Prettier
 - Playwright
 

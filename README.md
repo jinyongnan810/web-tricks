@@ -16,11 +16,11 @@ Deployed on: https://web-tricks.vercel.app
 ## Core tech used in this project
 
 - React 19
-- React Router 7
-- TypeScript 5
+- React Router 8
+- TypeScript 7
 - Vite 8
 - Tailwind CSS 4
-- ESLint 9 + `typescript-eslint` + React Hooks/Refresh plugins
+- ESLint 10 + `typescript-eslint` + React Hooks/Refresh plugins
 - Prettier
 - Fontsource (`@fontsource/inter`, `@fontsource/outfit`)
 - Icon libraries (`lucide-react`, `simple-icons`)
